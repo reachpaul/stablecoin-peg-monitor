@@ -5,8 +5,8 @@ Real-time stablecoin peg stability tracking using CoinGecko Pro API
 IMPORTANT: This script fetches 100% REAL data from CoinGecko Pro API
 No mock data, no generated data - only live API responses
 
-Author: Your Name
-Date: 2025
+Author: Paul Oyanna
+Date: October 2025
 """
 
 from fastapi import FastAPI, HTTPException, Query
