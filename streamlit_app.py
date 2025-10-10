@@ -69,7 +69,7 @@ STABLECOIN_IDS = {
 }
 
 # Helper Functions
-@st.cache_data(ttl=43200)  # Cache for 12 
+@st.cache_data(ttl=43200)  # Cache for 12 hours
 def get_api_key():
     """Get CoinGecko API key from environment"""
     api_key = os.getenv("COINGECKO_API_KEY") or os.getenv("COINGECKO_PRO_API_KEY")
@@ -645,7 +645,7 @@ def main():
     st.markdown("""
         <div style='text-align: center; color: gray; padding: 20px;'>
             <p><strong>Stablecoin Peg Monitor</strong> | Powered by CoinGecko Pro API</p>
-            <p>Data updates every 3 minutes | Last updated: {}</p>
+            <p>Data updates every 12 hours | Last updated: {}</p>
         </div>
     """.format(datetime.now().strftime("%Y-%m-%d %H:%M:%S")), unsafe_allow_html=True)
 
