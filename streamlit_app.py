@@ -317,7 +317,7 @@ def main():
         st.metric("⚡ Max Deviation", f"{df['Deviation %'].abs().max():.4f}%")
     
     st.markdown("---")
-    
+    st.info("**Data Source:** CoinGecko Pro API\n\n**Cache Duration:** 12 hours\n\n**Last Updated:** " + datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     # Current Peg Status Overview
     st.header("🎯 Current Peg Status Overview")
     
