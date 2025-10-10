@@ -69,7 +69,7 @@ STABLECOIN_IDS = {
 }
 
 # Helper Functions
-@st.cache_data(ttl=180)  # Cache for 3 minutes
+@st.cache_data(ttl=43200)  # Cache for 12 
 def get_api_key():
     """Get CoinGecko API key from environment"""
     api_key = os.getenv("COINGECKO_API_KEY") or os.getenv("COINGECKO_PRO_API_KEY")
@@ -104,7 +104,7 @@ def make_coingecko_request(url, params=None):
         st.error(f"⚠️ API Error: {str(e)}")
         return None
 
-@st.cache_data(ttl=180)
+@st.cache_data(ttl=43200)  # Cache for 12 hours
 def fetch_stablecoin_data():
     """Fetch real-time stablecoin data from CoinGecko"""
     url = "https://pro-api.coingecko.com/api/v3/coins/markets"
@@ -129,7 +129,7 @@ def fetch_stablecoin_data():
     
     return filtered_data
 
-@st.cache_data(ttl=180)
+@st.cache_data(ttl=43200)  # Cache for 12 hours
 def fetch_historical_data(coin_id, days=30):
     """Fetch historical price data from CoinGecko"""
     url = f"https://pro-api.coingecko.com/api/v3/coins/{coin_id}/market_chart"
@@ -234,7 +234,7 @@ def main():
         st.markdown("---")
         
         # Info
-        st.info("**Data Source:** CoinGecko Pro API\n\n**Cache Duration:** 3 minutes\n\n**Last Updated:** " + datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+        st.info("**Data Source:** CoinGecko Pro API\n\n**Cache Duration:** 12 hours\n\n**Last Updated:** " + datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
     
     # Fetch data
     with st.spinner("🔄 Fetching real-time data from CoinGecko..."):
